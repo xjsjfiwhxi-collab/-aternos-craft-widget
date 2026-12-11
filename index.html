@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172515">
+  <meta name="description" content="Minecraft Aternos server dashboard">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>Aternos Craft Widget</title>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="grass-icon" aria-hidden="true"><span></span></div>
+        <div><p class="eyebrow">MINECRAFT SERVER PANEL</p><h1>Aternos Craft</h1></div>
+      </div>
+      <button id="refresh" class="icon-button" aria-label="Обновить статус" title="Обновить">↻</button>
+    </header>
+
+    <section class="server-card">
+      <div class="card-top">
+        <div>
+          <p class="eyebrow">ТВОЙ СЕРВЕР</p>
+          <h2>1234-5iAQ</h2>
+          <p class="address">aternos.me:16057</p>
+        </div>
+        <div id="statusPill" class="status-pill pending"><i></i><span>Проверяем</span></div>
+      </div>
+
+      <div class="pixel-divider"></div>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-icon">♟</span>
+          <span class="stat-label">ИГРОКИ</span>
+          <strong id="players">— / —</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-icon">⚒</span>
+          <span class="stat-label">ВЕРСИЯ</span>
+          <strong id="version">—</strong>
+        </div>
+        <div class="stat wide">
+          <span class="stat-icon">◷</span>
+          <span class="stat-label">ВРЕМЯ РАБОТЫ</span>
+          <strong id="uptime">—</strong>
+          <small id="uptimeNote">Начнём отсчёт, когда сервер будет обнаружен онлайн</small>
+        </div>
+      </div>
+
+      <button id="launch" class="launch-button">
+        <span class="play">▶</span>
+        <span><b>Открыть Aternos</b><small>Перейти к панели запуска сервера</small></span>
+        <span class="arrow">↗</span>
+      </button>
+      <p class="hint">Запуск выполняется на официальном сайте Aternos.</p>
+    </section>
+
+    <footer>
+      <span class="footer-cube">▦</span>
+      <span id="updated">Ожидание первой проверки…</span>
+      <span class="dot"></span>
+      <span>Java Edition</span>
+    </footer>
+    <p id="error" class="error" role="status"></p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

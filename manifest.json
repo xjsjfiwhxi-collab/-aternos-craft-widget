@@ -1,0 +1,17 @@
+{
+  "name": "Aternos Craft Widget",
+  "short_name": "Aternos Craft",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#10170f",
+  "theme_color": "#172515",
+  "description": "Панель Minecraft Aternos сервера",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
