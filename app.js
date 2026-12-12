@@ -1,4 +1,4 @@
-const SERVER = "1234-5iAQ.aternos.me";
+const SERVER = "knifefish.aternos.host:16057";
 const API = "https://api.mcsrvstat.us/3/" + encodeURIComponent(SERVER);
 const ATERNOS_URL = "https://aternos.org/";
 const $ = id => document.getElementById(id);
