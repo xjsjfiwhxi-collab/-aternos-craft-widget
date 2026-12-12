@@ -40,7 +40,17 @@ async function refreshStatus() {
     if (!response.ok) throw new Error("Сервис статуса ответил: " + response.status);
     const data = await response.json();
     lastCheck = new Date();
-    if (data.online) {
+    const motdText = (data.motd?.clean || []).join(" ");
+const reportedVersion = String(data.version || "");
+
+const isActuallyOnline = Boolean(
+  data.online &&
+  data.protocol?.version !== -1 &&
+  !reportedVersion.toLowerCase().includes("offline") &&
+  !motdText.toLowerCase().includes("this server is offline")
+);
+
+if (isActuallyOnline) {
       setStatus("online", "СЕРВЕР ОНЛАЙН");
       const online = data.players?.online ?? 0;
       const max = data.players?.max ?? "?";
