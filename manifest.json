@@ -1,17 +1,20 @@
 {
-  "name": "Aternos Craft Widget",
-  "short_name": "Aternos Craft",
+  "id": "./",
+  "name": "Minecraft Server Panel",
+  "short_name": "Minecraft",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#10170f",
-  "theme_color": "#172515",
-  "description": "Панель Minecraft Aternos сервера",
+  "orientation": "portrait",
+  "background_color": "#0b100c",
+  "theme_color": "#0b100c",
+  "description": "Панель управления и мониторинга Minecraft сервера",
   "icons": [
     {
       "src": "icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
