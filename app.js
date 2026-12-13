@@ -32,50 +32,75 @@ function updateUptime(isOnline) {
   $("uptime").textContent = formatDuration(now - startedAt);
   $("uptimeNote").textContent = "Отсчёт с момента первого обнаружения онлайн";
 }
+
 async function refreshStatus() {
   $("refresh").textContent = "…";
   $("error").textContent = "";
+
   try {
     const response = await fetch(API, {cache:"no-store"});
-    if (!response.ok) throw new Error("Сервис статуса ответил: " + response.status);
+
+    if (!response.ok) {
+      throw new Error("Сервис статуса ответил: " + response.status);
+    }
+
     const data = await response.json();
     lastCheck = new Date();
+
     const motdText = (data.motd?.clean || []).join(" ");
-const reportedVersion = String(data.version || "");
+    const reportedVersion = String(data.version || "");
 
-const isActuallyOnline = Boolean(
-  data.online &&
-  data.protocol?.version !== -1 &&
-  !reportedVersion.toLowerCase().includes("offline") &&
-  !motdText.toLowerCase().includes("this server is offline")
-);
+    const isActuallyOnline = Boolean(
+      data.online &&
+      data.protocol?.version !== -1 &&
+      !reportedVersion.toLowerCase().includes("offline") &&
+      !motdText.toLowerCase().includes("this server is offline")
+    );
 
-if (isActuallyOnline) {
+    if (isActuallyOnline) {
       setStatus("online", "СЕРВЕР ОНЛАЙН");
+
       const online = data.players?.online ?? 0;
       const max = data.players?.max ?? "?";
+
       $("players").textContent = `${online} / ${max}`;
-      $("version").textContent = data.version || data.protocol?.name || "Неизвестно";
+      $("version").textContent =
+        data.version || data.protocol?.name || "Неизвестно";
+
       if (previousOnline === false) startedAt = null;
       if (!startedAt) startedAt = Date.now();
+
       updateUptime(true);
       previousOnline = true;
+
     } else {
-      setStatus("offline", "СЕРВЕР ОФЛАЙН");
-      $("players").textContent = "0 / —";
-      $("version").textContent = "—";
-      updateUptime(false);
-      previousOnline = false;
+      setStatus("pending", "СТАТУС НЕ ПОДТВЕРЖДЁН");
+
+      $("error").textContent =
+        "Мониторинг не получил ответ от сервера. Это не обязательно означает, что сервер выключен.";
+
+      // Не сбрасываем игроков, версию и время работы:
+      // сервер может быть доступен, даже если мониторинг его не видит.
     }
-    $("updated").textContent = "Проверено: " + lastCheck.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
+
+    $("updated").textContent =
+      "Проверено: " +
+      lastCheck.toLocaleTimeString("ru-RU", {
+        hour:"2-digit",
+        minute:"2-digit"
+      });
+
   } catch (error) {
     setStatus("pending", "НЕТ ДАННЫХ");
-    $("error").textContent = "Не удалось получить статус. Попробуй обновить позже.";
+    $("error").textContent =
+      "Не удалось получить статус. Попробуй обновить позже.";
     $("updated").textContent = "Ошибка проверки";
+
   } finally {
     $("refresh").textContent = "↻";
   }
 }
+
 $("refresh").addEventListener("click", refreshStatus);
 $("launch").addEventListener("click", () => window.open(ATERNOS_URL, "_blank", "noopener"));
 if ("serviceWorker" in navigator) {
